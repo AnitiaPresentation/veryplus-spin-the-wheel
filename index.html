@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gira la Ruota Very — VeryPlus</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --green-dark:#062010;--green-mid:#0f5c2a;--green-bright:#1a7a3c;--green-light:#22c55e;
+  --gold:#f59e0b;--gold-light:#fbbf24;--gold-pale:#fef08a;
+  --font-d:'Barlow Condensed',sans-serif;--font-b:'Barlow',sans-serif;
+}
+body{background:#030f07;font-family:var(--font-b);min-height:100vh;overflow-x:hidden;}
+
+.bg-stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.bg-star{position:absolute;border-radius:50%;background:rgba(251,191,36,0.5);animation:starFade 3s ease-in-out infinite;}
+@keyframes starFade{0%,100%{opacity:0;}50%{opacity:1;}}
+
+.header{text-align:center;padding:48px 24px 32px;position:relative;z-index:1;}
+.header-badge{display:inline-block;background:#fff;color:var(--green-mid);font-family:var(--font-d);font-size:13px;font-weight:600;letter-spacing:3px;padding:6px 24px;border-radius:999px;margin-bottom:16px;}
+.header h1{font-family:var(--font-d);font-size:clamp(32px,5vw,58px);font-weight:700;color:#fff;letter-spacing:2px;line-height:1;}
+.header h1 span{color:var(--gold-light);}
+.header p{color:rgba(255,255,255,0.5);font-size:15px;margin-top:10px;}
+.header-line{width:60px;height:2px;background:var(--gold);margin:20px auto 0;opacity:0.6;}
+
+.screens-wrapper{display:flex;justify-content:center;align-items:flex-start;gap:32px;padding:24px 24px 64px;flex-wrap:wrap;position:relative;z-index:1;}
+
+.screen-block{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(28px);animation:fadeUp 0.6s ease forwards;}
+.screen-block:nth-child(1){animation-delay:0.1s;}
+.screen-block:nth-child(2){animation-delay:0.3s;}
+.screen-block:nth-child(3){animation-delay:0.5s;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+.screen-label{font-family:var(--font-d);font-size:11px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+.screen-title{font-family:var(--font-d);font-size:18px;font-weight:600;color:#fff;margin-top:-8px;}
+
+.phone{width:280px;background:#0a4020;border-radius:36px;overflow:hidden;border:5px solid #151515;box-shadow:0 24px 60px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.04);position:relative;}
+.statusbar{background:#052e14;padding:8px 16px 4px;display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.5);}
+.topbadge{text-align:center;padding:10px 16px 6px;}
+.topbadge span{display:inline-block;background:#fff;border-radius:999px;padding:3px 16px;font-size:11px;font-weight:600;color:var(--green-mid);letter-spacing:2px;font-family:var(--font-d);}
+
+/* ── SCREEN 1 ── */
+.s1-head{text-align:center;padding:6px 16px 10px;}
+.s1-head .main{font-family:var(--font-d);font-size:20px;font-weight:700;color:#fff;line-height:1.1;}
+.s1-head .sub{font-size:10px;color:rgba(255,255,255,0.55);margin-top:3px;}
+.s1-wheel-wrap{display:flex;justify-content:center;padding:4px 16px 12px;position:relative;}
+.s1-coins{position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none;}
+.s1-btns{padding:0 14px 16px;display:flex;flex-direction:column;gap:8px;}
+.s1-btn{border-radius:999px;padding:11px 0;text-align:center;font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;}
+.s1-btn.primary{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:1px solid #4ade80;}
+.s1-btn.secondary{background:transparent;color:var(--gold-light);border:1.5px solid var(--gold);}
+.s1-footer{text-align:center;padding:0 12px 14px;font-size:9px;color:rgba(255,255,255,0.35);}
+
+/* ── SCREEN 2 ── */
+.s2-head{text-align:center;padding:6px 16px 8px;}
+.s2-head .main{font-family:var(--font-d);font-size:18px;font-weight:700;color:#fff;}
+.s2-head .sub{font-size:10px;color:rgba(255,255,255,0.55);margin-top:2px;}
+.s2-wheel-wrap{display:flex;justify-content:center;padding:4px 16px 8px;position:relative;}
+.s2-hint{text-align:center;font-size:11px;color:rgba(255,255,255,0.6);padding:4px 16px 6px;}
+.s2-btn{margin:0 14px 16px;border-radius:999px;padding:13px 0;text-align:center;font-family:var(--font-d);font-size:14px;font-weight:700;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,#f59e0b,#d97706);border:1px solid #fbbf24;cursor:pointer;animation:btnPulse 1.8s ease-in-out infinite;}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0);}50%{box-shadow:0 0 0 6px rgba(245,158,11,0.2);}}
+
+/* ── SCREEN 3 ── */
+.s3-inner{position:relative;z-index:2;padding-bottom:20px;}
+.s3-top{text-align:center;padding:10px 0 2px;font-size:32px;animation:bounceIn 0.6s cubic-bezier(.36,.07,.19,.97) 0.5s both;}
+@keyframes bounceIn{0%{transform:scale(0);opacity:0;}60%{transform:scale(1.2);opacity:1;}100%{transform:scale(1);}}
+.s3-vinto{text-align:center;font-family:var(--font-d);font-size:38px;font-weight:700;color:#fff;letter-spacing:3px;animation:glowT 2s ease-in-out infinite;}
+@keyframes glowT{0%,100%{text-shadow:0 0 20px rgba(251,191,36,0.4);}50%{text-shadow:0 0 40px rgba(251,191,36,0.9),0 0 60px rgba(251,191,36,0.3);}}
+.s3-day{text-align:center;font-size:10px;color:rgba(255,255,255,0.55);letter-spacing:1px;padding-bottom:6px;}
+.s3-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(251,191,36,0.5),transparent);margin:0 20px 10px;}
+.s3-prize-visual{display:flex;justify-content:center;padding:4px 0 8px;}
+.s3-prize-card{width:160px;background:rgba(255,255,255,0.07);border:1px solid rgba(251,191,36,0.3);border-radius:16px;padding:14px 12px;text-align:center;position:relative;}
+.s3-prize-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:80px;background:radial-gradient(ellipse,rgba(254,240,138,0.3) 0%,transparent 70%);border-radius:50%;animation:glowPulse 2s ease-in-out infinite;pointer-events:none;}
+@keyframes glowPulse{0%,100%{opacity:0.7;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}}
+.s3-prize-icon{font-size:40px;display:block;margin-bottom:6px;animation:floatIcon 3s ease-in-out infinite;}
+@keyframes floatIcon{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.s3-prize-name{font-family:var(--font-d);font-size:16px;font-weight:700;color:var(--gold-light);}
+.s3-prize-val{font-size:11px;color:rgba(255,255,255,0.6);margin-top:2px;}
+.s3-subtitle{text-align:center;font-size:12px;color:rgba(255,255,255,0.85);padding:6px 16px 8px;}
+.s3-cta{margin:0 14px;background:linear-gradient(135deg,#22c55e,#15803d);border-radius:999px;padding:13px 0;text-align:center;font-family:var(--font-d);font-size:14px;font-weight:700;color:#fff;letter-spacing:1px;border:1px solid #4ade80;cursor:pointer;animation:ctaP 2s ease-in-out infinite;}
+@keyframes ctaP{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0);}50%{box-shadow:0 0 0 6px rgba(34,197,94,0.15);}}
+.s3-note{text-align:center;font-size:9px;color:rgba(255,255,255,0.3);padding:8px 0 4px;}
+.s3-scene{position:relative;overflow:hidden;}
+.s3-canvas{position:absolute;top:0;left:0;pointer-events:none;z-index:10;}
+
+.footer{text-align:center;padding:0 24px 48px;color:rgba(255,255,255,0.25);font-size:11px;letter-spacing:0.5px;position:relative;z-index:1;}
+.footer a{color:rgba(255,255,255,0.4);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="bg-stars" id="bgStars"></div>
+
+<div class="header">
+  <div class="header-badge">VERYPLUS</div>
+  <h1>GIRA LA RUOTA <span>VERY</span></h1>
+  <p>Il flusso completo dell'iniziativa · 3 schermate</p>
+  <div class="header-line"></div>
+</div>
+
+<div class="screens-wrapper">
+
+  <!-- SCREEN 1 — Panoramica -->
+  <div class="screen-block">
+    <div class="screen-label">01 / Panoramica</div>
+    <div class="screen-title">La ruota dei premi</div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● 5G ■</span></div>
+      <div class="topbadge"><span>VERYPLUS</span></div>
+      <div class="s1-head">
+        <div class="main">GIRA LA RUOTA VERY!</div>
+        <div class="sub">Solo per abbonati Very Plus · Un giro al giorno</div>
+      </div>
+      <div class="s1-wheel-wrap">
+        <canvas id="wheel1" width="220" height="220"></canvas>
+      </div>
+      <div class="s1-btns">
+        <div class="s1-btn secondary">ABBONATI A VERY PLUS</div>
+        <div class="s1-btn primary" onclick="spinWheel(1)">🎰 GIRA E VINCI!</div>
+      </div>
+      <div class="s1-footer">Spin quotidiano gratuito · Jackpot settimanale · Solo abbonati VeryPlus</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2 — Spinning -->
+  <div class="screen-block">
+    <div class="screen-label">02 / Interazione</div>
+    <div class="screen-title">Ruota in rotazione</div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● 5G ■</span></div>
+      <div class="topbadge"><span>VERYPLUS</span></div>
+      <div class="s2-head">
+        <div class="main">GIRA E VINCI!</div>
+        <div class="sub">La ruota sta girando...</div>
+      </div>
+      <div class="s2-wheel-wrap">
+        <canvas id="wheel2" width="220" height="220"></canvas>
+      </div>
+      <div class="s2-hint" id="s2hint">Tocca il pulsante per girare</div>
+      <div class="s2-btn" onclick="spinWheel(2)">⚡ GIRA ORA!</div>
+      <div class="s1-footer">Premio istantaneo visibile subito</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3 — Vincita -->
+  <div class="screen-block">
+    <div class="screen-label">03 / Risultato</div>
+    <div class="screen-title">Schermata di vincita</div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>●●● 5G ■</span></div>
+      <div class="topbadge"><span>VERYPLUS</span></div>
+      <div class="s3-scene">
+        <canvas class="s3-canvas" id="confettiCanvas" width="270" height="520"></canvas>
+        <svg style="position:absolute;top:0;left:0;pointer-events:none;" viewBox="0 0 270 520" width="270" height="520">
+          <defs>
+            <radialGradient id="s3bg" cx="50%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#1a9a4a"/><stop offset="55%" stop-color="#0f5c2a"/><stop offset="100%" stop-color="#062010"/>
+            </radialGradient>
+            <radialGradient id="s3burst" cx="50%" cy="35%" r="42%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.45"/><stop offset="55%" stop-color="#f59e0b" stop-opacity="0.12"/><stop offset="100%" stop-color="#0a4020" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="270" height="520" fill="url(#s3bg)"/>
+          <rect width="270" height="520" fill="url(#s3burst)"/>
+          <!-- fireworks -->
+          <g opacity="0.8">
+            <g transform="translate(42,68)">
+              <line x1="0" y1="0" x2="0" y2="-20" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="17" y2="-11" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="20" y2="5" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="9" y2="18" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-13" y2="15" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-20" y2="0" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-16" y2="-13" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="0" cy="-22" r="2.5" fill="#fef08a"/><circle cx="18" cy="-12" r="2" fill="#fbbf24"/><circle cx="21" cy="6" r="2" fill="#fef08a"/>
+            </g>
+            <g transform="translate(230,55)">
+              <line x1="0" y1="0" x2="0" y2="-18" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="16" y2="-9" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="18" y2="5" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="7" y2="17" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-12" y2="14" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-18" y2="0" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-15" y2="-11" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="0" cy="-20" r="2.5" fill="#fbbf24"/><circle cx="17" cy="-10" r="2" fill="#fef08a"/>
+            </g>
+            <g transform="translate(28,350)" opacity="0.6">
+              <line x1="0" y1="0" x2="0" y2="-14" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="12" y2="-7" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="14" y2="4" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="-12" y2="9" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="0" cy="-16" r="2" fill="#fef08a"/>
+            </g>
+            <g transform="translate(244,358)" opacity="0.6">
+              <line x1="0" y1="0" x2="0" y2="-14" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="12" y2="-7" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="14" y2="4" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="0" cy="-16" r="2" fill="#fbbf24"/>
+            </g>
+          </g>
+          <g fill="#fef08a">
+            <polygon points="20,122 22,129 29,129 24,133 26,140 20,136 14,140 16,133 11,129 18,129" opacity="0.8"/>
+            <polygon points="252,112 254,118 260,118 255,122 257,128 252,124 247,128 249,122 244,118 250,118" opacity="0.7"/>
+          </g>
+          <g fill="#fbbf24" opacity="0.65">
+            <circle cx="12" cy="180" r="2.2"/><circle cx="260" cy="188" r="1.8"/>
+            <circle cx="22" cy="420" r="1.8"/><circle cx="250" cy="430" r="1.5"/>
+          </g>
+        </svg>
+        <div class="s3-inner">
+          <div class="s3-top">🎉</div>
+          <div class="s3-vinto">HAI VINTO!</div>
+          <div class="s3-day">GIRA LA RUOTA VERY · SPIN DI OGGI</div>
+          <div class="s3-divider"></div>
+          <!-- mini stopped wheel -->
+          <div style="display:flex;justify-content:center;padding:4px 0 8px;">
+            <canvas id="wheel3" width="140" height="140"></canvas>
+          </div>
+          <div class="s3-prize-visual">
+            <div class="s3-prize-card">
+              <div class="s3-prize-glow"></div>
+              <span class="s3-prize-icon">🎁</span>
+              <div class="s3-prize-name">BUONO AMAZON</div>
+              <div class="s3-prize-val">€10 — subito disponibile</div>
+            </div>
+          </div>
+          <div class="s3-subtitle">Il tuo buono Amazon è pronto!</div>
+          <div class="s3-cta">RITIRA IL PREMIO</div>
+          <div class="s3-note">Valido 30 giorni · Solo abbonati VeryPlus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Gira la Ruota Very · VeryPlus · Spin quotidiano gratuito<br>
+  <a href="#">Regolamento completo su verymobile.it</a>
+</div>
+
+<script>
+// BG stars
+(function(){
+  const c=document.getElementById('bgStars');
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div');s.className='bg-star';
+    const sz=Math.random()*2+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s;`;
+    c.appendChild(s);
+  }
+})();
+
+// Wheel config
+const SEGMENTS = [
+  { label:'JACKPOT',   sub:'Smartphone', color:'#f59e0b', textColor:'#fff', icon:'📱' },
+  { label:'5 GB',      sub:'Extra',      color:'#15803d', textColor:'#fff', icon:'📶' },
+  { label:'BUONO',     sub:'Amazon',     color:'#f59e0b', textColor:'#fff', icon:'🎁' },
+  { label:'RICARICA',  sub:'Bonus',      color:'#0f5c2a', textColor:'#fff', icon:'⚡' },
+  { label:'10 GB',     sub:'Extra',      color:'#f59e0b', textColor:'#fff', icon:'🚀' },
+  { label:'BUONO',     sub:'Zalando',    color:'#15803d', textColor:'#fff', icon:'👟' },
+];
+const N = SEGMENTS.length;
+const ARC = (Math.PI * 2) / N;
+
+function drawWheel(canvas, rotation, glowSeg, scale) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+  const R = (W/2) * 0.82;
+  ctx.clearRect(0,0,W,H);
+
+  // outer glow ring
+  const grad = ctx.createRadialGradient(cx,cy,R*0.9,cx,cy,R*1.12);
+  grad.addColorStop(0,'rgba(245,158,11,0.5)');
+  grad.addColorStop(1,'rgba(245,158,11,0)');
+  ctx.beginPath();ctx.arc(cx,cy,R*1.12,0,Math.PI*2);
+  ctx.fillStyle=grad;ctx.fill();
+
+  // segments
+  for(let i=0;i<N;i++){
+    const start = rotation + i * ARC;
+    const end = start + ARC;
+    const seg = SEGMENTS[i];
+    const isGlow = (glowSeg === i);
+
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,R,start,end);
+    ctx.closePath();
+    ctx.fillStyle = isGlow ? '#fef08a' : seg.color;
+    ctx.fill();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = isGlow ? 3 : 1.5;
+    ctx.stroke();
+
+    // text
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(start + ARC/2);
+    ctx.textAlign='right';
+    const fs = W < 160 ? 8 : 10;
+    ctx.font=`700 ${fs}px Barlow Condensed, sans-serif`;
+    ctx.fillStyle = isGlow ? '#0f5c2a' : seg.textColor;
+    ctx.fillText(seg.label, R*0.88, -2);
+    ctx.font=`400 ${fs*0.85}px Barlow, sans-serif`;
+    ctx.fillStyle = isGlow ? 'rgba(15,92,42,0.8)' : 'rgba(255,255,255,0.75)';
+    ctx.fillText(seg.sub, R*0.88, fs+1);
+    ctx.restore();
+  }
+
+  // bulb dots on rim
+  const bulbR = W < 160 ? 3 : 4.5;
+  const bulbCount = 24;
+  for(let i=0;i<bulbCount;i++){
+    const angle = (i/bulbCount)*Math.PI*2 + rotation;
+    const bx = cx + Math.cos(angle)*(R+6);
+    const by = cy + Math.sin(angle)*(R+6);
+    ctx.beginPath();ctx.arc(bx,by,bulbR,0,Math.PI*2);
+    const lit = i%2===0;
+    ctx.fillStyle = lit ? '#fef08a' : '#b45309';
+    ctx.fill();
+  }
+
+  // center hub
+  const hubR = W < 160 ? 14 : 20;
+  const hubGrad = ctx.createRadialGradient(cx,cy,0,cx,cy,hubR);
+  hubGrad.addColorStop(0,'#fef9c3');
+  hubGrad.addColorStop(0.5,'#fbbf24');
+  hubGrad.addColorStop(1,'#d97706');
+  ctx.beginPath();ctx.arc(cx,cy,hubR,0,Math.PI*2);
+  ctx.fillStyle=hubGrad;ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+
+  // pointer triangle
+  const pSize = W < 160 ? 8 : 12;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - R - 2);
+  ctx.lineTo(cx - pSize*0.6, cy - R - pSize - 4);
+  ctx.lineTo(cx + pSize*0.6, cy - R - pSize - 4);
+  ctx.closePath();
+  ctx.fillStyle='#fff';
+  ctx.fill();
+  ctx.strokeStyle='#fbbf24';ctx.lineWidth=1.5;ctx.stroke();
+}
+
+// Wheel states
+let rot1 = -Math.PI/2 - ARC/2;
+let rot2 = -Math.PI/2 - ARC/2;
+let spinning1 = false;
+let spinning2 = false;
+
+function getWinSeg(rotation){
+  // pointer at top = -PI/2. Find which segment is under pointer.
+  let norm = ((-Math.PI/2) - rotation) % (Math.PI*2);
+  if(norm<0) norm+=Math.PI*2;
+  return Math.floor(norm/ARC) % N;
+}
+
+function spinWheel(num){
+  if(num===1 && spinning1) return;
+  if(num===2 && spinning2) return;
+
+  const extraSpins = (4 + Math.random()*4) * Math.PI * 2;
+  const targetSeg = Math.floor(Math.random()*N);
+  // make pointer land on targetSeg center
+  const targetAngle = -Math.PI/2 - (targetSeg + 0.5)*ARC;
+  const currentRot = num===1 ? rot1 : rot2;
+  // ensure we spin forward
+  let delta = extraSpins + ((targetAngle - currentRot) % (Math.PI*2));
+  if(delta < extraSpins) delta += Math.PI*2;
+
+  const duration = 3500 + Math.random()*1000;
+  const start = performance.now();
+  const startRot = num===1 ? rot1 : rot2;
+
+  if(num===1) spinning1=true;
+  else spinning2=true;
+
+  if(num===2){
+    document.getElementById('s2hint').textContent='🎰 La ruota sta girando...';
+  }
+
+  function easeOut(t){ return 1 - Math.pow(1-t,4); }
+
+  function frame(now){
+    const elapsed = now - start;
+    const t = Math.min(elapsed/duration, 1);
+    const eased = easeOut(t);
+    const newRot = startRot + delta * eased;
+    if(num===1){ rot1=newRot; drawWheel(document.getElementById('wheel1'), rot1, t===1 ? getWinSeg(rot1) : -1); }
+    else{ rot2=newRot; drawWheel(document.getElementById('wheel2'), rot2, t===1 ? getWinSeg(rot2) : -1); }
+
+    if(t<1){
+      requestAnimationFrame(frame);
+    } else {
+      if(num===1) spinning1=false;
+      else spinning2=false;
+      const winSeg = getWinSeg(num===1?rot1:rot2);
+      if(num===2){
+        document.getElementById('s2hint').textContent='🎉 Hai vinto: '+SEGMENTS[winSeg].label+' '+SEGMENTS[winSeg].sub+'!';
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+// Init wheels
+drawWheel(document.getElementById('wheel1'), rot1, -1);
+drawWheel(document.getElementById('wheel2'), rot2, -1);
+// Screen 3: show stopped wheel on "Buono Amazon" (index 2)
+const w3rot = -Math.PI/2 - (2 + 0.5)*ARC;
+drawWheel(document.getElementById('wheel3'), w3rot, 2);
+
+// Auto-spin wheel2 after a bit for visual demo
+setTimeout(()=>{ spinWheel(2); }, 1200);
+
+// Confetti
+(function(){
+  const canvas=document.getElementById('confettiCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  const W=270,H=520;
+  const cols=['#fef08a','#fbbf24','#f59e0b','#fff','#4ade80','#86efac','#fde68a','#a3e635'];
+  const pieces=Array.from({length:60},()=>({
+    x:Math.random()*W, y:Math.random()*H*0.5-30,
+    r:Math.random()*3.5+1.5, d:Math.random()*60+20,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    tiltAngle:Math.random()*Math.PI, tiltSpeed:Math.random()*0.07+0.02,
+    speed:Math.random()*1.2+0.4,
+    shape:Math.random()>0.5?'rect':'circle'
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pieces.forEach(p=>{
+      ctx.save();ctx.globalAlpha=0.85;ctx.fillStyle=p.color;
+      ctx.translate(p.x,p.y);ctx.rotate(p.tiltAngle);
+      if(p.shape==='rect'){ctx.fillRect(-p.r,-p.r*0.4,p.r*2,p.r*0.8);}
+      else{ctx.beginPath();ctx.arc(0,0,p.r*0.65,0,Math.PI*2);ctx.fill();}
+      ctx.restore();
+      p.y+=p.speed; p.tiltAngle+=p.tiltSpeed; p.x+=Math.sin(frame*0.018+p.d)*0.5;
+      if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}
+    });
+    frame++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
